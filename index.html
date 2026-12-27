@@ -6,6 +6,10 @@
   <title>Joël Sango — iOS Software Engineer</title>
   <meta name="description" content="Joël Sango is an iOS software engineer in Cape Town. Two native apps are live on the App Store, and two iOS games are in review. Open to software engineering opportunities." />
   <meta name="theme-color" content="#f4f0e6" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=()" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests" />
+  <script src="assets/theme.js"></script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a365d'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='28' fill='%23f4f0e6'%3EJS%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,14 +31,43 @@
       --green-line: #b7d8c4;
       --focus: #0b5cab;
       --shadow: 0 10px 30px rgba(28, 25, 21, 0.06);
+      --header-bg: rgba(244, 240, 230, 0.92);
+      --bar-bg: rgba(244, 240, 230, 0.96);
+      --btn: #1a365d;
+      --btn-hover: #122744;
+      --btn-text: #fff;
       --radius: 18px;
       --max: 1120px;
       --nav-h: 72px;
     }
 
+    [data-theme="dark"] {
+      --paper: #14171e;
+      --paper-2: #1b2029;
+      --card: #1d222c;
+      --ink: #f4f0e6;
+      --body: #ddd6ca;
+      --muted: #b7aea1;
+      --line: #343b48;
+      --navy: #c5d7ee;
+      --navy-2: #a9c4e4;
+      --navy-soft: #243044;
+      --green: #8fd4ad;
+      --green-bg: #1a3326;
+      --green-line: #2f5a42;
+      --focus: #8fb4e0;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+      --header-bg: rgba(20, 23, 30, 0.92);
+      --bar-bg: rgba(20, 23, 30, 0.96);
+      --btn: #2f5f96;
+      --btn-hover: #3a70ad;
+      --btn-text: #fff;
+    }
+
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 16px); }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 16px); color-scheme: light; }
+    html[data-theme="dark"] { color-scheme: dark; }
 
     body {
       background: var(--paper);
@@ -58,8 +91,8 @@
       position: absolute;
       left: 1rem;
       top: -4rem;
-      background: var(--navy);
-      color: #fff;
+      background: var(--btn);
+      color: var(--btn-text);
       padding: 0.6rem 0.9rem;
       border-radius: 8px;
       z-index: 200;
@@ -76,7 +109,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(244, 240, 230, 0.92);
+      background: var(--header-bg);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
     }
@@ -130,19 +163,24 @@
       background: var(--navy-soft);
     }
 
-    .nav-cta {
-      display: inline-flex;
+    .nav-actions {
+      display: flex;
       align-items: center;
-      justify-content: center;
-      min-height: 42px;
-      padding: 0 1rem;
-      background: var(--navy);
-      color: #fff;
-      text-decoration: none;
-      font-weight: 700;
-      border-radius: 10px;
+      gap: 0.55rem;
     }
-    .nav-cta:hover { background: var(--navy-2); }
+    .theme-btn {
+      min-height: 42px;
+      padding: 0 0.85rem;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 10px;
+      font: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .theme-btn:hover { background: var(--navy-soft); }
 
     .menu-btn {
       display: none;
@@ -187,14 +225,35 @@
       text-decoration: none;
       font-weight: 700;
       font-size: 0.98rem;
+      font-family: inherit;
       border: 1px solid transparent;
+      cursor: pointer;
     }
-    .btn-primary { background: var(--navy); color: #fff; }
-    .btn-primary:hover { background: var(--navy-2); }
+    .text-btn {
+      background: none;
+      border: 0;
+      padding: 0;
+      color: var(--navy);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .email-status {
+      display: block;
+      margin-top: 0.35rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 650;
+    }
+    .contact .email-status { color: #d5deea; }
+    .btn-primary { background: var(--btn); color: var(--btn-text); }
+    .btn-primary:hover { background: var(--btn-hover); }
     .btn-secondary {
       background: var(--card);
       color: var(--navy);
-      border-color: #c9d5e4;
+      border-color: var(--line);
     }
     .btn-secondary:hover { background: var(--navy-soft); }
     .btn-ghost {
@@ -487,7 +546,7 @@
     .cert a:hover { text-decoration: underline; }
 
     .contact {
-      background: var(--navy);
+      background: #1a365d;
       color: #e8eef6;
       border-radius: 24px;
       padding: 2rem 2.1rem;
@@ -499,7 +558,7 @@
     .contact h2 { color: #fff; }
     .contact p { color: #d5deea; margin-top: 0.5rem; }
     .contact-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: flex-end; }
-    .contact .btn-primary { background: #fff; color: var(--navy); }
+    .contact .btn-primary { background: #fff; color: #1a365d; }
     .contact .btn-primary:hover { background: #eef3f9; }
     .contact .btn-secondary {
       background: transparent;
@@ -546,7 +605,6 @@
     @media (max-width: 760px) {
       .wrap { width: min(var(--max), calc(100% - 1.5rem)); }
       .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
-      .nav-cta { display: none; }
       .nav-links {
         display: none;
         position: absolute;
@@ -565,7 +623,7 @@
       .hero { padding-top: 2.2rem; }
       .mobile-bar {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: 1fr;
         gap: 0.6rem;
         position: fixed;
         left: 0;
@@ -573,7 +631,7 @@
         bottom: 0;
         z-index: 40;
         padding: 0.7rem 0.75rem calc(0.7rem + env(safe-area-inset-bottom));
-        background: rgba(244, 240, 230, 0.96);
+        background: var(--bar-bg);
         border-top: 1px solid var(--line);
       }
       footer { padding-bottom: 6.5rem; }
@@ -593,9 +651,6 @@
         <strong>Joël Sango</strong>
         <span>iOS Software Engineer</span>
       </a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-        <span></span>
-      </button>
       <ul class="nav-links" id="site-nav">
         <li><a href="#about">About</a></li>
         <li><a href="#experience">Experience</a></li>
@@ -604,7 +659,12 @@
         <li><a href="#education">Education</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-      <a class="nav-cta" href="https://drive.google.com/drive/folders/1MQfqxKQS-pf3w3pjcZ9TtwbfnX2TwQvZ?usp=share_link" target="_blank" rel="noopener noreferrer">Download CV</a>
+      <div class="nav-actions">
+        <button class="theme-btn" type="button" id="theme-toggle" aria-label="Switch to dark mode">Dark</button>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <span></span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -617,10 +677,9 @@
           <p class="role">iOS Software Engineer · Cape Town, South Africa</p>
           <p class="lede">I design, build, test, and ship native Apple apps, then keep them maintained after release. Two products are live on the App Store: Recueil de Chants and Divine Melodies. Two more iOS games are currently in review.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="mailto:itsjoelsango@gmail.com">Email me</a>
-            <a class="btn btn-secondary" href="https://drive.google.com/drive/folders/1MQfqxKQS-pf3w3pjcZ9TtwbfnX2TwQvZ?usp=share_link" target="_blank" rel="noopener noreferrer">Download CV</a>
-            <a class="btn btn-ghost" href="https://linkedin.com/in/itsjoelsango" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a class="btn btn-ghost" href="https://github.com/itsjoelsango" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <button class="btn btn-primary js-email" type="button" data-email-action="mailto">Email me</button>
+            <a class="btn btn-ghost" href="https://linkedin.com/in/itsjoelsango" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">LinkedIn</a>
+            <a class="btn btn-ghost" href="https://github.com/itsjoelsango" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">GitHub</a>
           </div>
           <p class="hero-meta">
             <span>Swift · SwiftUI · UIKit</span>
@@ -655,13 +714,16 @@
             </div>
             <div>
               <dt>Email</dt>
-              <dd><a href="mailto:itsjoelsango@gmail.com">itsjoelsango@gmail.com</a></dd>
+              <dd>
+                <button class="text-btn js-email" type="button" data-email-action="reveal">Show email</button>
+                <span class="js-email-value" hidden></span>
+              </dd>
             </div>
           </dl>
           <div class="links">
-            <a href="https://apps.apple.com/za/developer/joel-sango/id1751099578" target="_blank" rel="noopener noreferrer">App Store profile</a>
-            <a href="https://linkedin.com/in/itsjoelsango" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href="https://github.com/itsjoelsango" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://apps.apple.com/za/developer/joel-sango/id1751099578" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">App Store profile</a>
+            <a href="https://linkedin.com/in/itsjoelsango" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">LinkedIn</a>
+            <a href="https://github.com/itsjoelsango" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">GitHub</a>
           </div>
         </aside>
       </div>
@@ -735,7 +797,7 @@
                 <span class="tag">Firebase</span>
                 <span class="tag">App Store</span>
               </div>
-              <a class="store" href="https://apps.apple.com/za/app/recueil-de-chants/id6744372481" target="_blank" rel="noopener noreferrer">View on the App Store →</a>
+              <a class="store" href="https://apps.apple.com/za/app/recueil-de-chants/id6744372481" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">View on the App Store →</a>
             </div>
           </article>
 
@@ -750,7 +812,7 @@
                 <span class="tag">iOS / iPadOS</span>
                 <span class="tag">App Store</span>
               </div>
-              <a class="store" href="https://apps.apple.com/za/app/divine-melodies/id6744766978" target="_blank" rel="noopener noreferrer">View on the App Store →</a>
+              <a class="store" href="https://apps.apple.com/za/app/divine-melodies/id6744766978" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">View on the App Store →</a>
             </div>
           </article>
         </div>
@@ -863,7 +925,7 @@
           <article class="card cert">
             <h3>iOS Development with SwiftUI and SwiftData</h3>
             <p>Udacity · Issued Nov 2026</p>
-            <a href="https://www.udacity.com/certificate/e/c9f912d0-85db-11f1-81fa-f3f5fea0751c" target="_blank" rel="noopener noreferrer">View credential →</a>
+            <a href="https://www.udacity.com/certificate/e/c9f912d0-85db-11f1-81fa-f3f5fea0751c" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">View credential →</a>
           </article>
           <article class="card cert">
             <h3>Object-Oriented Data Structures in C++</h3>
@@ -900,11 +962,12 @@
             <p class="kicker" style="color:#c9d7ea;">Contact</p>
             <h2 class="section-title">Let’s talk about a role.</h2>
             <p>I’m open to software engineering opportunities. Email is the fastest way to reach me.</p>
+            <span class="email-status js-email-status" hidden></span>
           </div>
           <div class="contact-actions">
-            <a class="btn btn-primary" href="mailto:itsjoelsango@gmail.com">itsjoelsango@gmail.com</a>
-            <a class="btn btn-secondary" href="https://linkedin.com/in/itsjoelsango" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a class="btn btn-secondary" href="https://drive.google.com/drive/folders/1MQfqxKQS-pf3w3pjcZ9TtwbfnX2TwQvZ?usp=share_link" target="_blank" rel="noopener noreferrer">CV</a>
+            <button class="btn btn-primary js-email" type="button" data-email-action="mailto">Email me</button>
+            <button class="btn btn-secondary js-email" type="button" data-email-action="copy">Copy email</button>
+            <a class="btn btn-secondary" href="https://linkedin.com/in/itsjoelsango" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">LinkedIn</a>
           </div>
         </div>
       </div>
@@ -919,41 +982,9 @@
   </footer>
 
   <div class="mobile-bar">
-    <a class="btn btn-primary" href="mailto:itsjoelsango@gmail.com">Email</a>
-    <a class="btn btn-secondary" href="https://drive.google.com/drive/folders/1MQfqxKQS-pf3w3pjcZ9TtwbfnX2TwQvZ?usp=share_link" target="_blank" rel="noopener noreferrer">CV</a>
+    <button class="btn btn-primary js-email" type="button" data-email-action="mailto">Email</button>
   </div>
 
-  <script>
-    const menuBtn = document.querySelector(".menu-btn");
-    const nav = document.getElementById("site-nav");
-    const navLinks = [...nav.querySelectorAll("a")];
-    const sections = ["about", "experience", "projects", "skills", "education", "contact"]
-      .map((id) => document.getElementById(id));
-
-    function setMenu(open) {
-      nav.classList.toggle("open", open);
-      menuBtn.setAttribute("aria-expanded", String(open));
-      menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    }
-
-    menuBtn.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
-    navLinks.forEach((link) => link.addEventListener("click", () => setMenu(false)));
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") setMenu(false);
-    });
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        navLinks.forEach((link) => {
-          const current = link.getAttribute("href") === `#${entry.target.id}`;
-          if (current) link.setAttribute("aria-current", "true");
-          else link.removeAttribute("aria-current");
-        });
-      });
-    }, { rootMargin: "-40% 0px -50% 0px", threshold: 0.01 });
-
-    sections.forEach((section) => observer.observe(section));
-  </script>
+  <script src="assets/site.js" defer></script>
 </body>
 </html>
